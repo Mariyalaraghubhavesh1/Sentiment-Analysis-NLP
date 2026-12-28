@@ -1,65 +1,26 @@
 # Interview / Viva Questions — Sentiment Analysis with NLP
 
-1. **What is sentiment analysis?**  
-   It is an NLP task that identifies the opinion or emotional polarity expressed in text, such as positive or negative.
-
-2. **Which dataset is used?**  
-   The IMDB Dataset of 50K Movie Reviews from Kaggle. It contains review text and positive/negative labels. The user must download and provide the CSV before training.
-
-3. **What is text preprocessing?**  
-   It prepares raw text for analysis. This project removes missing/empty reviews and duplicate review text, normalizes labels, and lets the TF-IDF vectorizer tokenize and filter English stop words.
-
-4. **What is TF-IDF?**  
-   Term Frequency–Inverse Document Frequency weights terms by their frequency in a review and how informative they are across the corpus.
-
-5. **Why use unigrams and bigrams?**  
-   Unigrams represent individual words; bigrams capture two-word sequences such as short phrases and some local context.
-
-6. **Why use Logistic Regression?**  
-   It is an efficient, interpretable baseline for sparse text features and supports class probabilities.
-
-7. **Why use a Pipeline?**  
-   It keeps vectorization and classification together, ensuring the same fitted transformations are applied during training and prediction and reducing data leakage risk.
-
-8. **Why split the dataset?**  
-   Training data fits the model, while a separate test set estimates performance on unseen reviews.
-
-9. **Why use stratified splitting?**  
-   It approximately preserves the class proportions in both training and test partitions.
-
-10. **What is accuracy?**  
-    The fraction of test predictions that are correct. It can be misleading when classes are imbalanced.
-
-11. **What is precision?**  
-    Of the reviews predicted positive, the fraction that are truly positive.
-
-12. **What is recall?**  
-    Of the truly positive reviews, the fraction correctly identified as positive.
-
-13. **What is F1-score?**  
-    The harmonic mean of precision and recall. It balances both measures.
-
-14. **What is a confusion matrix?**  
-    A table comparing actual and predicted classes, showing true and false predictions for each class.
-
-15. **Why set random_state=42?**  
-    It makes the train/test split repeatable, supporting reproducible comparisons.
-
-16. **Why use class_weight='balanced'?**  
-    It adjusts class weights inversely to class frequency. Its usefulness should still be judged on held-out evaluation results.
-
-17. **What is overfitting?**  
-    When a model learns training-specific patterns and performs worse on unseen data.
-
-18. **What are the model's limitations?**  
-    Sarcasm, irony, context, mixed sentiment, spelling variation, and domain changes can reduce performance.
-
-19. **Does confidence mean the prediction is certainly correct?**  
-    No. It is a model-estimated probability and may be miscalibrated.
-
-20. **What would you improve next?**  
-    Compare alternative models, tune hyperparameters using cross-validation, inspect errors, assess calibration, and test on a suitable independent dataset.
+1. **What is sentiment analysis?** It is an NLP task that classifies opinions in text, for example as positive or negative.
+2. **Which dataset is used?** The project is designed for the Kaggle IMDB Dataset of 50K Movie Reviews. The full CSV is not stored in GitHub and must be downloaded by the user before full training.
+3. **What is TF-IDF?** Term Frequency–Inverse Document Frequency weights words by their frequency in a review and how informative they are across the corpus.
+4. **Why use unigrams and bigrams?** Unigrams capture single words; bigrams capture adjacent two-word phrases and some local context.
+5. **Why Logistic Regression?** It is a strong, efficient baseline for sparse text features and can produce class-probability estimates.
+6. **Why use a Pipeline?** It keeps text vectorization and classification together and ensures the same learned transformation is applied at prediction time.
+7. **Why split training and test data?** The test partition estimates how the fitted workflow performs on unseen examples.
+8. **Why stratify the split?** It preserves approximate class proportions in both partitions.
+9. **What is accuracy?** The fraction of all predictions that are correct.
+10. **What is precision?** Among reviews predicted positive, the fraction that are actually positive.
+11. **What is recall?** Among actually positive reviews, the fraction correctly predicted positive.
+12. **What is F1-score?** The harmonic mean of precision and recall.
+13. **What is a confusion matrix?** A table of actual versus predicted classes that shows correct and incorrect classifications.
+14. **Why remove duplicate reviews?** Duplicates can give repeated text disproportionate influence and may leak across data partitions.
+15. **Why set a random seed?** A fixed seed makes the split repeatable for easier comparison.
+16. **What does class_weight='balanced' do?** It adjusts class weights inversely to their frequency in the training data.
+17. **What is overfitting?** Learning patterns specific to training examples that do not generalize well to unseen data.
+18. **What are the model's limitations?** Sarcasm, irony, context, mixed opinions, spelling variation, and domain shift can reduce performance.
+19. **Does probability mean certainty?** No. A model probability is an estimate and may be miscalibrated.
+20. **What would you improve next?** Compare models, tune parameters with cross-validation, inspect errors, assess calibration, and test on independent data.
 
 ## 45-second project explanation
 
-“I built a sentiment-analysis workflow for movie reviews using Python and NLP. After validating the labeled IMDB review data, I split it into stratified training and test sets. I used TF-IDF with unigram and bigram features to convert text into numerical vectors, then trained a Logistic Regression classifier. I evaluate it using accuracy, precision, recall, F1-score, a classification report, and a confusion matrix. The trained pipeline can classify new review text. I have kept the dataset outside GitHub and documented the model's limitations. Performance figures are generated from a real run rather than assumed.”
+“I prepared a sentiment-analysis workflow for movie reviews using Python and NLP. The workflow validates the labeled review data, makes a stratified train/test split, converts text into TF-IDF unigram and bigram features, and trains a Logistic Regression classifier. It calculates accuracy, precision, recall, F1-score, a classification report, and a confusion matrix, then saves a fitted pipeline for new-review predictions. I also added offline smoke tests so the code can be checked without distributing the full dataset. Full IMDB performance figures are generated only after training on the actual Kaggle CSV.”
