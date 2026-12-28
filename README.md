@@ -26,3 +26,7 @@ The script reports accuracy, precision, recall, F1-score, and a confusion matrix
 
 ## Limitations
 Sentiment is context-dependent. Sarcasm, mixed opinions, domain shift, and language other than English can reduce performance. This model is an educational baseline, not a moderation or high-stakes decision system.
+
+## Notebook and interview preparation
+- **Jupyter notebook:** `notebooks/01_sentiment_analysis.ipynb`
+- **Interview / viva questions:** `docs/INTERVIEW_QA.md`
