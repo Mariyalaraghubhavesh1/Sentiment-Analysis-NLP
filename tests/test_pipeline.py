@@ -10,10 +10,13 @@ from src.train import build_model, load_dataset
 
 class SentimentPipelineTests(unittest.TestCase):
     def test_load_dataset_cleans_and_validates(self):
+        # Use distinct reviews because load_dataset intentionally removes duplicate text.
         frame = pd.DataFrame({
             "review": [
-                "wonderful acting and story", "wonderful acting and story",
-                "terrible acting and story", "terrible acting and story",
+                "wonderful acting and story",
+                "excellent acting and story",
+                "terrible acting and story",
+                "awful acting and story",
             ],
             "sentiment": ["positive", "positive", "negative", "negative"],
         })
@@ -21,7 +24,7 @@ class SentimentPipelineTests(unittest.TestCase):
             path = Path(directory) / "reviews.csv"
             frame.to_csv(path, index=False)
             reviews, labels = load_dataset(path)
-        self.assertEqual(len(reviews), 2)
+        self.assertEqual(len(reviews), 4)
         self.assertEqual(set(labels), {"positive", "negative"})
 
     def test_model_fits_and_predicts_both_classes(self):
