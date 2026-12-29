@@ -1,5 +1,7 @@
 # Sentiment Analysis with NLP — IMDB Movie Reviews
 
+[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml) · [Training code](src/train.py) · [Prediction code](src/predict.py) · [Notebook](notebooks/01_sentiment_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md)
+
 A reproducible binary text-classification project that analyzes movie-review sentiment using **TF-IDF features and Logistic Regression**. It includes data validation, preprocessing, stratified evaluation, a saved inference pipeline, a Jupyter notebook, and interview preparation.
 
 **Author:** Mariyala Raghubhavesh  
@@ -103,3 +105,8 @@ The held-out test set is stratified and the program calculates accuracy, positiv
 
 - [Jupyter / Google Colab notebook](notebooks/01_sentiment_analysis.ipynb)
 - [Interview and viva questions](docs/INTERVIEW_QA.md)
+
+
+## Portfolio overview
+
+Explore the complete four-project Data Science portfolio in the [central project index](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/blob/main/PORTFOLIO.md).
