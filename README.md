@@ -1,13 +1,13 @@
 # Sentiment Analysis with NLP — IMDB Movie Reviews
 
-[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml) · [Training code](src/train.py) · [Prediction code](src/predict.py) · [Notebook](notebooks/01_sentiment_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md)
+[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP/actions/workflows/python-checks.yml) · [Training code](src/train.py) · [Prediction code](src/predict.py) · [Notebook](notebooks/01_sentiment_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md) · [MIT License](LICENSE)
 
 A reproducible binary text-classification project that analyzes movie-review sentiment using **TF-IDF features and Logistic Regression**. It includes data validation, preprocessing, stratified evaluation, a saved inference pipeline, a Jupyter notebook, and interview preparation.
 
 **Author:** Mariyala Raghubhavesh  
 **Focus:** Natural Language Processing (NLP), text classification, model evaluation
 
-> Dataset note: the IMDB CSV must be downloaded by the user from Kaggle and supplied locally. It is intentionally not committed to this repository. No accuracy or other model score is claimed until training has been run on the real dataset.
+> **Dataset note:** Download the IMDB CSV from Kaggle and supply it locally. It is intentionally not committed to this repository. No accuracy or other model score is claimed until training has been run on the real dataset.
 
 ## Project workflow
 
@@ -16,25 +16,19 @@ A reproducible binary text-classification project that analyzes movie-review sen
 3. Split data into stratified training and test sets.
 4. Convert text to sparse TF-IDF unigram/bigram features.
 5. Train a Logistic Regression classifier.
-6. Evaluate using accuracy, precision, recall, F1-score, classification report, and confusion matrix.
+6. Evaluate with accuracy, precision, recall, F1-score, classification report, and confusion matrix.
 7. Save the fitted pipeline and test predictions.
 8. Predict sentiment for new review text.
 
 ## Dataset
 
-Download **IMDB Dataset of 50K Movie Reviews** from [Kaggle](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews).
-
-Place the downloaded CSV at:
+Download [IMDB Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews) from Kaggle and place the CSV at:
 
 ```text
 data/IMDB Dataset.csv
 ```
 
-Expected columns:
-- `review`: English movie-review text
-- `sentiment`: `positive` or `negative`
-
-See [data/README.md](data/README.md) for the exact setup steps. Do not upload the dataset to GitHub.
+Expected columns are `review` and `sentiment` (`positive` or `negative`). See [data/README.md](data/README.md). Do not upload the dataset to GitHub.
 
 ## Tech stack
 
@@ -45,33 +39,17 @@ Python 3.10+, pandas, scikit-learn, joblib, Jupyter Notebook.
 ```bash
 git clone https://github.com/Mariyalaraghubhavesh1/Sentiment-Analysis-NLP.git
 cd Sentiment-Analysis-NLP
-
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python src/train.py --data "data/IMDB Dataset.csv"
 python src/predict.py --text "The story was engaging and the acting was excellent."
 ```
 
-Optional training controls:
-
-```bash
-python src/train.py --data "data/IMDB Dataset.csv" --test-size 0.2 --max-features 50000
-```
-
 ## Outputs
 
-After a successful run, the script creates:
-
-- `models/sentiment_pipeline.joblib` — fitted TF-IDF and classifier pipeline
-- `outputs/metrics.json` — actual evaluation metrics and confusion matrix
-- `outputs/test_predictions.csv` — held-out review text, actual label, and predicted label
-
-These generated files are excluded from Git to avoid committing model binaries or review data.
+After training on the supplied dataset, the script creates `models/sentiment_pipeline.joblib`, `outputs/metrics.json`, and `outputs/test_predictions.csv`. Generated model files and review data are excluded from Git.
 
 ## Repository structure
 
@@ -81,32 +59,38 @@ Sentiment-Analysis-NLP/
 ├── data/README.md
 ├── docs/INTERVIEW_QA.md
 ├── notebooks/01_sentiment_analysis.ipynb
-├── src/
-│   ├── predict.py
-│   └── train.py
-├── .gitignore
+├── screenshots/README.md
+├── src/predict.py
+├── src/train.py
+├── tests/test_pipeline.py
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
 
-## Evaluation
+## Evaluation and limitations
 
-The held-out test set is stratified and the program calculates accuracy, positive-class precision, recall and F1, plus a full classification report and confusion matrix. The random seed is fixed for reproducibility. Actual results depend on the supplied dataset and environment; run the workflow to generate them.
+The held-out test set is stratified. The program calculates accuracy, positive-class precision, recall, F1, a classification report, and a confusion matrix. Actual results depend on the dataset and environment; run training to generate them.
 
-## Limitations and responsible use
+TF-IDF has limited contextual understanding. Sarcasm, irony, negation, mixed opinions, and domain shift can affect predictions. This educational model is designed for English movie reviews, not high-stakes decisions.
 
-- TF-IDF is a bag-of-words representation and has limited understanding of context.
-- Sarcasm, irony, negation, mixed opinions, and domain shift can affect predictions.
-- The model is designed for English movie reviews, not every text domain or language.
-- Confidence is a model probability, not a guarantee that a prediction is correct.
-- This is an educational portfolio project, not a moderation or high-stakes decision system.
+## Screenshots
+
+See [screenshot capture instructions](screenshots/README.md). Only genuine output from a real training run should be presented.
 
 ## Notebook and interview preparation
 
 - [Jupyter / Google Colab notebook](notebooks/01_sentiment_analysis.ipynb)
 - [Interview and viva questions](docs/INTERVIEW_QA.md)
 
-
 ## Portfolio overview
 
-Explore the complete four-project Data Science portfolio in the [central project index](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/blob/main/PORTFOLIO.md).
+Explore the Data Science projects in the [central project index](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/blob/main/PORTFOLIO.md).
+
+## Automated checks
+
+GitHub Actions validates source code, tests, and notebook structure. It does not claim a model score without the user-supplied dataset.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
